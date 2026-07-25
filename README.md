@@ -94,10 +94,10 @@ Mount: /boot              | Total:    0.98 GiB | Free:    0.45 GiB | Used:  54.1
 system-diagnostics/
 ├── .dockerignore          # Excludes unnecessary files from Docker builds
 ├── .gitignore             # Keeps untracked environment and local files out of Git
-├── .requirements          # Python dependencies (psutil, fastapi)
 ├── Dockerfile             # Container build definition
-├── system_diagnostics.py  # Main Python diagnostic script
-└── README.md              # Project documentation
+├── README.md              # Project documentation
+├── requirements.txt       # Python dependencies (psutil, fastapi)
+└── system_diagnostics.py  # Main Python diagnostic script
 
 ```
 
@@ -108,4 +108,3 @@ system-diagnostics/
 * **Python 3**
 * **psutil** (Hardware monitoring)
 * **Docker** & **Ubuntu Linux**
-
