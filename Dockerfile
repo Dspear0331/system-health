@@ -8,8 +8,8 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/* 
 
 # Copy requirements and install system-wide
-COPY .requirements .
-RUN pip3 install --no-cache-dir --break-system-packages -r .requirements
+COPY requirements.txt .
+RUN pip3 install --no-cache-dir --break-system-packages -r requirements.txt
 
 WORKDIR /app
 COPY system_diagnostics.py .
