@@ -1,24 +1,48 @@
+import os
 import psutil
+from fastapi import FastAPI
 
-print("--- System Health Report ---")
-print("------ CPU Usage ---------")
-print(f"{psutil.cpu_percent(interval=1)}%")
+# 1. Create the FastAPI instance
+app = FastAPI(title="System Health Diagnostics")
 
-print("--------- RAM --------")
-mem = psutil.virtual_memory()
-print(f"{mem.used / (1024**3):.2f} GiB / {mem.total / (1024**3):.2f} GiB available")
+# 2. Define the root endpoint for your web browser
+@app.get("/")
+def get_system_health():
+    # --- CPU ---
+    cpu_usage = psutil.cpu_percent(interval=1)
 
-print("-------- Disk Usage -----------")
-for partition in psutil.disk_partitions(all=False):
-    # Filter out container-specific or virtual system paths if needed
-    if "resolv.conf" in partition.mountpoint or "hostname" in partition.mountpoint or "hosts" in partition.mountpoint:
-        continue
-        
-    try:
-        usage = psutil.disk_usage(partition.mountpoint)
-        # Clean up the display path if you mounted the host root
-        display_path = partition.mountpoint.replace("/host_root", "") or "/"
-        
-        print(f"Mount: {display_path:<18} | Total: {usage.total / (1024**3):>7.2f} GiB | Free: {usage.free / (1024**3):>7.2f} GiB | Used: {usage.percent:>5.1f}%")
-    except PermissionError:
-        continue
+    # --- RAM ---
+    mem = psutil.virtual_memory()
+    ram_info = {
+        "used_gib": round(mem.used / (1024**3), 2),
+        "total_gib": round(mem.total / (1024**3), 2),
+        "percent": mem.percent
+    }
+
+    # --- Disk Storage ---
+    disks = []
+    for partition in psutil.disk_partitions(all=True):
+        # Skip virtual container paths
+        if any(p in partition.mountpoint for p in ["resolv.conf", "hostname", "hosts", "proc", "sys", "etc"]):
+            continue
+
+        try:
+            usage = psutil.disk_usage(partition.mountpoint)
+            # Format display path for host root
+            display_path = partition.mountpoint.replace("/host_root", "") or "/"
+
+            disks.append({
+                "mount": display_path,
+                "total_gib": round(usage.total / (1024**3), 2),
+                "free_gib": round(usage.free / (1024**3), 2),
+                "used_percent": usage.percent
+            })
+        except (PermissionError, FileNotFoundError):
+            continue
+
+    return {
+        "status": "online",
+        "cpu_percent": cpu_usage,
+        "ram": ram_info,
+        "disks": disks
+    }
