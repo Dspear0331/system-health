@@ -109,5 +109,4 @@ system-diagnostics/
 * **psutil** (Hardware monitoring)
 * **Docker** & **Ubuntu Linux**
 
-> [!NOTE]
-> The `main` branch is fully functional, but `new-features` is under maintenance.
+> **Note:** The `main` branch currently contains only the CLI tool. The `new-features` branch is under active development to add API support, and will be merged into `main` once complete.
