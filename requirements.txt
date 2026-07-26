@@ -1,4 +1,4 @@
 psutil
 fastapi 
 osu
-vicorn
+uvicorn
