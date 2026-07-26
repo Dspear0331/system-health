@@ -1,0 +1,21 @@
+name: System Health Check - Build Check
+
+#triggers: Run this if code is pushed to main,new-features
+on:
+    push: 
+        branches: [ main, new-features ]
+    pull_request:
+        branches: [ main ]
+
+jobs:
+    build-test:
+        name: Docker Build & Verification
+        runs-on: ubuntu-latest
+
+        steps:
+            # Download repo code onto GitHub runner
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+
+            - name: Build and test Docker image
+              run: docker build -t system-diagnostics .
