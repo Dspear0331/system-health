@@ -108,3 +108,6 @@ system-diagnostics/
 * **Python 3**
 * **psutil** (Hardware monitoring)
 * **Docker** & **Ubuntu Linux**
+
+> [!NOTE]
+> The `main` branch is fully functional, but `new-features` is under maintenance.
